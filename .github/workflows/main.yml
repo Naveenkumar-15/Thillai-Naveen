@@ -1,0 +1,20 @@
+def longest_valid_sublist(nums):
+    from collections import defaultdict
+    
+    freq = defaultdict(int)
+    left = 0
+    max_len = 0
+
+    for right in range(len(nums)):
+        freq[nums[right]] += 1
+
+        # Shrink window until conditions are satisfied
+        while len(freq) > 2 or (max(freq) - min(freq) > 1):
+            freq[nums[left]] -= 1
+            if freq[nums[left]] == 0:
+                del freq[nums[left]]
+            left += 1
+
+        max_len = max(max_len, right - left + 1)
+
+    return max_len
